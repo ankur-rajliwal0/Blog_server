@@ -18,7 +18,11 @@ const app = express();
 connectDB();
 
 // MIDDLEWARE
-app.use(cors());
+app.use(
+  cors({
+    origin: "*",
+  })
+);
 
 app.use(express.json());
 
@@ -51,11 +55,11 @@ app.use(
   commentRoutes
 );
 
-// TEST
-app.get("/", (req, res) => {
-  res.json({
-    message:
-      "Blog API is running",
+app.get("/health", (req, res) => {
+  res.status(200).json({
+    status: "ok",
+    message: "Blog API is healthy",
+   
   });
 });
 
