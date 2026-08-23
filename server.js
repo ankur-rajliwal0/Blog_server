@@ -18,9 +18,15 @@ const app = express();
 connectDB();
 
 // MIDDLEWARE
+const allowedOrigins = [
+  "http://localhost:5173",
+  "https://blog-client-qd9b-eta.vercel.app/",
+];
+
 app.use(
   cors({
-    origin: "*",
+    origin: allowedOrigins,
+    credentials: true,
   })
 );
 
